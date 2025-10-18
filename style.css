@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6DD5FA, #2980B9);
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.weather-container {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    color: #777;
+    font-size: 1.1rem;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #2980B9;
+}
+
+button {
+    padding: 15px 25px;
+    background-color: #2980B9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #3498DB;
+    transform: translateY(-2px);
+}
+
+.weather-result, .error-message {
+    text-align: left;
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+    color: #333;
+    text-align: center;
+}
+
+.main-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.temperature {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+.description {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.detail-item span {
+    font-size: 0.9rem;
+    color: #888;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.detail-item p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.error-message p {
+    color: #D8000C;
+    background-color: #FFD2D2;
+    border: 1px solid #D8000C;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    font-weight: 500;
+}

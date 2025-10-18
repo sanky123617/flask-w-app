@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="weather-container">
+        <h1>Weather Finder</h1>
+        <p class="subtitle">Enter a city to get the current weather</p>
+        
+        <form action="/" method="post">
+            <input type="text" name="city" placeholder="Enter city name..." required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather_data %}
+        <div class="weather-result active">
+            <h2>{{ weather_data.city }}, {{ weather_data.country }}</h2>
+            <div class="main-info">
+                <img src="http://openweathermap.org/img/wn/{{ weather_data.icon }}@2x.png" alt="Weather Icon">
+                <p class="temperature">{{ weather_data.temperature }}°C</p>
+            </div>
+            <p class="description">{{ weather_data.description.title() }}</p>
+            <div class="details">
+                <div class="detail-item">
+                    <span>Feels Like</span>
+                    <p>{{ weather_data.feels_like }}°C</p>
+                </div>
+                <div class="detail-item">
+                    <span>Humidity</span>
+                    <p>{{ weather_data.humidity }}%</p>
+                </div>
+                <div class="detail-item">
+                    <span>Wind Speed</span>
+                    <p>{{ weather_data.wind_speed }} m/s</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error-message active">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
